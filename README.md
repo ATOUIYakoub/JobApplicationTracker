@@ -34,7 +34,7 @@ JobApplicationTracker/
 Requires the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/ATOUIYakoub/JobApplicationTracker
 cd JobApplicationTracker
 dotnet restore
 dotnet run --project src/JobApplicationTracker.Api
@@ -50,15 +50,15 @@ dotnet test
 
 ## API overview
 
-| Method | Route                              | Description                                  |
-|--------|-------------------------------------|-----------------------------------------------|
-| GET    | `/api/jobapplications`              | List all applications (optional `?status=` filter) |
-| GET    | `/api/jobapplications/{id}`         | Get one application, including status history |
-| POST   | `/api/jobapplications`              | Create a new application (starts as `Applied`) |
-| PUT    | `/api/jobapplications/{id}`         | Update company/role/notes/etc.                |
-| PATCH  | `/api/jobapplications/{id}/status`  | Move to a new status (validated transition)   |
-| DELETE | `/api/jobapplications/{id}`         | Delete an application                         |
-| GET    | `/api/jobapplications/stats`        | Summary stats: response rate, interview rate, offer rate |
+| Method | Route                              | Description                                              |
+| ------ | ---------------------------------- | -------------------------------------------------------- |
+| GET    | `/api/jobapplications`             | List all applications (optional `?status=` filter)       |
+| GET    | `/api/jobapplications/{id}`        | Get one application, including status history            |
+| POST   | `/api/jobapplications`             | Create a new application (starts as `Applied`)           |
+| PUT    | `/api/jobapplications/{id}`        | Update company/role/notes/etc.                           |
+| PATCH  | `/api/jobapplications/{id}/status` | Move to a new status (validated transition)              |
+| DELETE | `/api/jobapplications/{id}`        | Delete an application                                    |
+| GET    | `/api/jobapplications/stats`       | Summary stats: response rate, interview rate, offer rate |
 
 ### Status rules
 
