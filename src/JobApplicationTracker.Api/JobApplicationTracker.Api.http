@@ -1,0 +1,39 @@
+@JobApplicationTracker.Api_HostAddress = http://localhost:5189
+
+### List all applications
+GET {{JobApplicationTracker.Api_HostAddress}}/api/jobapplications
+Accept: application/json
+
+### Create an application
+POST {{JobApplicationTracker.Api_HostAddress}}/api/jobapplications
+Content-Type: application/json
+
+{
+  "company": "Acme Corp",
+  "position": "Software Engineer",
+  "location": "Remote",
+  "jobPostingUrl": "https://example.com/jobs/1",
+  "salaryRange": "$90k-$110k",
+  "notes": "Referred by a friend.",
+  "dateApplied": "2026-07-01"
+}
+
+### Get one application by id
+GET {{JobApplicationTracker.Api_HostAddress}}/api/jobapplications/1
+Accept: application/json
+
+### Update status
+PATCH {{JobApplicationTracker.Api_HostAddress}}/api/jobapplications/1/status
+Content-Type: application/json
+
+{
+  "status": "PhoneScreen",
+  "note": "Recruiter reached out to schedule a call."
+}
+
+### Get stats
+GET {{JobApplicationTracker.Api_HostAddress}}/api/jobapplications/stats
+Accept: application/json
+
+### Delete an application
+DELETE {{JobApplicationTracker.Api_HostAddress}}/api/jobapplications/1
